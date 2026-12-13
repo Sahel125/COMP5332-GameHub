@@ -12,10 +12,6 @@ def create_user():
     data = user_service.create_user(body)
     return api_response(data)
 
-def login():
-    data = user_service.login(request.get_json())
-    return api_response(data)
-
 def get_user():
     user_id = g.user_id
     data = user_service.getUser(user_id)

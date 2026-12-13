@@ -13,11 +13,6 @@ def get_users():
 def create_user():
     return user_controller.create_user()
 
-
-@user_routes.post("/login")
-def login():
-    return user_controller.login()
-
 @user_routes.get("/me/profile")
 @auth_middleware.auth
 def get_me_profile():
