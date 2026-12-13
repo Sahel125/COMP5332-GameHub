@@ -1,7 +1,6 @@
 from flask import request, g
 from modules.user import user_service
 from helpers.utils import api_response
-from helpers import jwt
 
 def get_users():
     data = user_service.get_users()
@@ -14,5 +13,8 @@ def create_user():
 
 def get_user():
     user_id = g.user_id
-    data = user_service.getUser(user_id)
+    req_user = request.view_args.get('user_id')
+    if req_user:
+        user_id = req_user
+    data = user_service.get_user(user_id)
     return api_response(data)

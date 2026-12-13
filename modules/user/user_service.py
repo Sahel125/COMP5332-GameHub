@@ -45,7 +45,7 @@ def create_user(user):
             "status": False, "message": str(e)
         }
 
-def getUser(user_id):
+def get_user(user_id):
     try:
         user = user_repo.get_user_by_id(user_id)
         if not (user):

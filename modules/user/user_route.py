@@ -15,5 +15,11 @@ def create_user():
 
 @user_routes.get("/me/profile")
 @auth_middleware.auth
-def get_me_profile():
+def get_profile():
+    return user_controller.get_user()
+
+
+@user_routes.get("/<int:user_id>/profile")
+@auth_middleware.auth
+def get_user_profile(user_id):
     return user_controller.get_user()
