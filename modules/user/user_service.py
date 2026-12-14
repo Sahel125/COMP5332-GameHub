@@ -1,29 +1,71 @@
-from utils import hash_password
-from repository import user_repo
+from helpers import utils, jwt
+from repository import user_repo, profile_repo
 
 def get_users():
-    users = user_repo.get_users()
-    data = []
-    for user in users:
-        data.append(user.get_data())
-    return {"status": "ok", "data": data}
+    try:
+        users = user_repo.get_users()
+        data = []
+        for user in users:
+            data.append(user.get_data())
+        return {"status": True, "data" : data}
+    except Exception as e:
+        print(e)
+        return {"status": False, "message" : str(e)}
 
 
-def create_user(
-    username: str,
-    email: str,
-    password: str,
-    role: str = "user",
-    account_status: str = "active",
-    reviewer_verified: int | None = None,
-):
+def create_user(user):
+    try:
+        if user_repo.get_user_by_username(user["username"]):
+            return {
+                "status": False, "message" : "Username is already taken"
+            }
+        if user_repo.get_user_by_email(user["email"]):
+            return {
+                "status": False, "message" : "Email is already taken"
+            }
+        res = user_repo.create_user(
+            username=user["username"],
+            email=user["email"],
+            password_hash=utils.hash_password(user["password"]),
+            role=user.get("role", "user"),
+            account_status=user.get("account_status", "active"),
+            reviewer_verified=user.get("reviewer_verified"),
+        )
 
-    user = user_repo.create_user(
-        username=username,
-        email=email,
-        password_hash=hash_password(password),
-        role=role,
-        account_status=account_status,
-        reviewer_verified=reviewer_verified,
-    )
-    return {"status": "ok", "data": user.get_data()}
+        profile_repo.create_profile(res.user_id, bio="", avatar_url="")
+        # not sure if this is the best design, having a separate table for profile, we could have used the user table to keep the bio and avatarurl... lmk tho maybe im missing something.
+
+        return {
+            "status": True, "data": res.get_data(), "statusCode": 201
+        }
+    
+    except Exception as e:
+        print(e)
+        return {
+            "status": False, "message": str(e)
+        }
+
+def get_user(user_id):
+    try:
+        user = user_repo.get_user_by_id(user_id)
+        if not (user):
+            return {
+                "status": False,
+                "message": "User not found"
+            }
+
+        profile = profile_repo.get_profile_by_user_id(user_id)
+
+        data = user.get_data()
+        data["profile"] = profile.get_data() if profile else None
+
+        return {
+            "status": True,
+            "data": data
+        }
+    except Exception as e:
+        print(e)
+        return {
+            "status": False,
+            "message": str(e)
+        }

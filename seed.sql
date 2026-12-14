@@ -7,9 +7,9 @@ INSERT INTO roles (name, description) VALUES
 -- Seed a single test user (alice). Password is the hash below.
 INSERT INTO users (username, email, password_hash, role, account_status, reviewer_verified)
 VALUES (
-    'alice',
-    'alice@example.com',
-    'scrypt:32768:8:1$LDYTXl0ACroE3Xyd$91b15465fde0d1580951056951516e95a8038dd7f2af36a4358de220f51c62d878b2eb5dc6f78f0437ff66ab0ae534743c9bc0f8aa3bbf45be9a3010259b23f3',
+    'testuser',
+    'testuser@gamehub.com',
+    'f9f74129a1ff25fb78efca98fad272cf$3b848b08ef26ea3a63b17b3edb187286e12c468a90e1802183a274fe9794072ef88e4556de3b124743ec27a8ded070a115969cdcd1707b27b4639298ac9dd212',
     'user',
     'active',
     NULL

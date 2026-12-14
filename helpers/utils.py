@@ -15,3 +15,9 @@ def verify_password(password: str, stored_hash: str) -> bool:
     expected = bytes.fromhex(digest_hex)
     actual = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=16384, r=8, p=1)
     return hmac.compare_digest(actual, expected)
+
+
+def api_response(result: dict):
+    if result.get("statusCode") is not None:
+        return result, result["statusCode"]
+    return result, 200 if result.get("status") else 400

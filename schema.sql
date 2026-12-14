@@ -29,10 +29,11 @@ CREATE TABLE users (
     username          TEXT    NOT NULL UNIQUE,
     email             TEXT    NOT NULL UNIQUE,
     password_hash     TEXT    NOT NULL,
-    role              TEXT    NOT NULL DEFAULT 'user' roles('name') ON UPDATE CASCADE,
+    role              TEXT    NOT NULL DEFAULT 'user',
     account_status    TEXT    NOT NULL DEFAULT 'active',
     created_at        TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    reviewer_verified INTEGER
+    reviewer_verified INTEGER,
+    FOREIGN KEY (role) REFERENCES roles(name) ON UPDATE CASCADE
 );
 
 CREATE TABLE profiles (
